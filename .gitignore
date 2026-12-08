@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Meltano & Singer runtime state / secrets
+.meltano/
+.env
+.env.*
+config.json
+state.json
+catalog.json
+output/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

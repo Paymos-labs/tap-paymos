@@ -1,0 +1,79 @@
+version: 1
+default_environment: dev
+project_id: tap-paymos-sample
+environments:
+  - name: dev
+  - name: prod
+
+plugins:
+  extractors:
+    - name: tap-paymos
+      namespace: tap_paymos
+      pip_url: -e .
+      executable: tap-paymos
+      capabilities:
+        - catalog
+        - state
+        - discover
+        - start-date
+        - about
+        - stream-maps
+        - schema-flattening
+        - batch
+        - structured-logging
+      settings_group_validation:
+        - [payment_api_key, payment_api_secret]
+        - [payout_api_key, payout_api_secret]
+      settings:
+        - name: api_url
+          kind: string
+          label: API URL
+          value: https://api.paymos.io
+          description: Base URL for the Paymos Merchant API (same host for Sandbox pk_test_/rk_test_ and Production pk_live_/rk_live_ keys).
+        - name: allow_insecure_http
+          kind: boolean
+          label: Allow Insecure HTTP
+          value: false
+          description: Allow plain http:// api_url strictly for loopback hosts (localhost, 127.0.0.1, ::1) during local mock testing only. Never enable in production.
+        - name: payment_api_key
+          kind: string
+          label: Payment API Key
+          description: Paymos Payment API key (pk_test_... or pk_live_...) for invoices, refunds, payment_channels, and payment_channel_deposits.
+        - name: payment_api_secret
+          kind: password
+          sensitive: true
+          label: Payment API Secret
+          description: Paymos Payment API HMAC-SHA256 signing secret paired with payment_api_key.
+        - name: payout_api_key
+          kind: string
+          label: Payout API Key
+          description: Paymos Payout API key (rk_test_... or rk_live_...) for withdrawals and balances.
+        - name: payout_api_secret
+          kind: password
+          sensitive: true
+          label: Payout API Secret
+          description: Paymos Payout API HMAC-SHA256 signing secret paired with payout_api_key.
+        - name: start_date
+          kind: date_iso8601
+          label: Start Date
+          description: Optional ISO 8601 UTC start timestamp for initial incremental syncs (e.g. 2026-01-01T00:00:00Z).
+        - name: page_size
+          kind: integer
+          label: Page Size
+          value: 50
+          description: Number of records requested per page for paginated endpoints (1 to 100).
+        - name: lookback_window_seconds
+          kind: integer
+          label: Lookback Window (Seconds)
+          value: 86400
+          description: Overlap window in seconds (0 to 2592000, default 86400 / 24h) subtracted from saved created_at bookmarks on invoices, refunds, and withdrawals to capture post-creation status transitions.
+      config:
+        api_url: https://api.paymos.io
+        page_size: 50
+        lookback_window_seconds: 86400
+        start_date: "2026-01-01T00:00:00Z"
+
+  loaders:
+    - name: target-jsonl
+      variant: andyh1203
+      pip_url: target-jsonl

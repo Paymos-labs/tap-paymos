@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tap-paymos"
+version = "1.0.0"
+description = "Official Singer tap for the Paymos Merchant API, built with the Meltano Singer SDK."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Paymos Labs", email = "support@paymos.io" },
+]
+maintainers = [
+  { name = "Paymos Labs", email = "support@paymos.io" },
+]
+keywords = [
+  "ELT",
+  "Meltano",
+  "Singer",
+  "Paymos",
+  "stablecoins",
+  "crypto-payments",
+  "USDT",
+  "USDC",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "singer-sdk>=0.52.0,<1.0.0",
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "build>=1.2.0",
+  "ruff>=0.6.0",
+  "twine>=6.1.0",
+]
+
+[project.scripts]
+tap-paymos = "tap_paymos.tap:TapPaymos.cli"
+
+[project.urls]
+Homepage = "https://paymos.io"
+Documentation = "https://paymos.io/docs/overview"
+Repository = "https://github.com/Paymos-labs/tap-paymos"
+Issues = "https://github.com/Paymos-labs/tap-paymos/issues"
+Changelog = "https://github.com/Paymos-labs/tap-paymos/blob/v1.0.0/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tap_paymos"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/tap_paymos",
+  "/tests",
+  "/docs/images",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/LICENSE",
+  "/meltano.yml",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
